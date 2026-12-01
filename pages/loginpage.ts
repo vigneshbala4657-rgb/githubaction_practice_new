@@ -13,7 +13,7 @@ export class Loginpage{
         this.page=page;
         this.continueshopping=page.getByRole('button',{name:'Continue shopping'});
         this.signindropdown=page.getByLabel("Expand Account and Lists");
-        this.signinbutton=page.getByText("Sign in123").nth(1);
+        this.signinbutton=page.getByText("Sign in").nth(1);
         //this.username=page.locator();
         //this.Password=page.locator;
 
