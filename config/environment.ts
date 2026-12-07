@@ -42,7 +42,6 @@ function getRequiredEnv(key: string): string {
 // Step 5: Export configuration
 export const config = {
     environment,
-    baseURL: getRequiredEnv('BASE_URL'),
-    username: getRequiredEnv('TEST_USERNAME'),
-    password: getRequiredEnv('TEST_PASSWORD')
+    DemoURL: getRequiredEnv('DemoURL'),
+    email: getRequiredEnv('email'),
 };

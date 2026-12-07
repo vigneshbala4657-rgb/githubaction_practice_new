@@ -11,7 +11,12 @@ await page.waitForTimeout(3000);
 
 test("fill textbox",async({launchPage})=>{
 const demo1 = new DemoPage(launchPage);
-await demo1.clickTextBox;
+const textboxoption= await launchPage.locator("//a[@href='/text-box']");
+await textboxoption.waitFor({state:'visible'});
+await launchPage.evaluate(() => {
+    window.scrollTo(0, 0);
+}); 
+await demo1.clickTextBox();
 await demo1.fillFullNameField();
 await demo1.fillUserEmail();
 await demo1.fillCurrentAddress();

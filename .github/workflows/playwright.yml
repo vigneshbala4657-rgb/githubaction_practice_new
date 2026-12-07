@@ -14,6 +14,10 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    env:
+      BASE_URL: ${{ inputs.environment == 'qa' && secrets.DemoURL || secrets.STAGING_BASE_URL }}
+      USERNAME: ${{ inputs.environment == 'qa' && secrets.email || secrets.STAGING_USERNAME }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

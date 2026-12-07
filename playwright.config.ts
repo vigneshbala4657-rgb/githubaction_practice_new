@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import { config } from './config/environment';
+import dotenv from 'dotenv';
 
 /**
  * Read environment variables from file.
@@ -11,9 +12,16 @@ import { config } from './config/environment';
 
 /**
  * See https://playwright.dev/docs/test-configuration.
+ * 
+ * 
  */
+
 export default defineConfig({
+
+
   testDir: './tests',
+
+  
     reporter: [
         ['list'],
         ['allure-playwright', {
@@ -35,10 +43,13 @@ export default defineConfig({
   //reporter: 'allure-playwright',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-        baseURL: config.baseURL,
+        baseURL: config.DemoURL,
         screenshot: 'only-on-failure',
          //trace: 'on-first-retry',
-        video: 'retain-on-failure'
+        video: 'retain-on-failure',
+        headless:false,
+        viewport:null,
+        
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 

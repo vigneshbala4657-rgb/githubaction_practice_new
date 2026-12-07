@@ -1,5 +1,6 @@
 import {Page,Locator} from '@playwright/test';
 import { demoData } from '../test-data/demoData';
+import {config} from '../config/environment';
 
 export class DemoPage
 {
@@ -20,7 +21,7 @@ export class DemoPage
     {
         this.page=page; 
         this.clickelementsoption=page.getByText("Elements");
-        this.clicktextboxoption=page.getByText("Text Box");
+        this.clicktextboxoption=page.locator("//a[@href='/text-box']");
         this.fullname=page.getByPlaceholder("Full Name");
         this.email=page.locator("#userEmail");
         this.currentaddress = page.getByPlaceholder("Current Address");
@@ -32,7 +33,7 @@ export class DemoPage
         this.validatepermanentaddress=page.locator("//div[@id='output']//p[@id='permanentAddress']");
     }
     async navigateToDemoSite():Promise<void>{
-            await this.page.goto(demoData.DemoURL);
+            await this.page.goto(process.env.DemoURL!);
     }
     async clickOnElements():Promise<void>
     {
@@ -51,7 +52,7 @@ export class DemoPage
 
     async fillUserEmail():Promise<void>
     {
-        await this.email.fill(demoData.email);
+        await this.email.fill(config.email!);
     }
 
     async fillCurrentAddress():Promise<void>{
