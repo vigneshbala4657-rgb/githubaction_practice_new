@@ -47,7 +47,7 @@ export default defineConfig({
         screenshot: 'only-on-failure',
          //trace: 'on-first-retry',
         video: 'retain-on-failure',
-        headless:false,
+        headless:true,
         viewport:null,
         
     /* Base URL to use in actions like `await page.goto('')`. */
