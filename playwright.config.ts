@@ -18,12 +18,11 @@ import dotenv from 'dotenv';
 
 export default defineConfig({
 
-
   testDir: './tests',
 
-  
     reporter: [
         ['list'],
+        ['html', { outputFolder: 'playwright-report', open: 'never' }],
         ['allure-playwright', {
             resultsDir: 'allure-results'
         }]
@@ -45,7 +44,7 @@ export default defineConfig({
   use: {
         baseURL: config.DemoURL,
         screenshot: 'only-on-failure',
-         //trace: 'on-first-retry',
+        trace: 'retain-on-failure',
         video: 'retain-on-failure',
         headless:true,
         viewport:null,
