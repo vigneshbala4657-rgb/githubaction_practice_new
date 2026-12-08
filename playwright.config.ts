@@ -42,7 +42,7 @@ export default defineConfig({
   //reporter: 'allure-playwright',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
-        baseURL: config.DemoURL,
+        //baseURL: config.DemoURL,
         screenshot: 'only-on-failure',
         trace: 'retain-on-failure',
         video: 'retain-on-failure',
