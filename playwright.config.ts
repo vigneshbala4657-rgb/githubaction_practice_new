@@ -2,6 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 import { config } from './config/environment';
 import dotenv from 'dotenv';
 
+const authFile = 'playwright/.auth/user.json';
+
+
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -28,7 +31,8 @@ export default defineConfig({
         }]
     ],
   /* Run tests in files in parallel */
-  fullyParallel: true,
+  fullyParallel: false,
+  workers:3,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
@@ -59,8 +63,16 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'setup',
+      testMatch: '**/auth.setup.ts',
+    },
+    {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'],
+        storageState: authFile,
+       },
+      dependencies: ['setup'],
+            testIgnore: '**/auth.setup.ts',
     },
 
     //{
