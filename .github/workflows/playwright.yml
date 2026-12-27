@@ -14,9 +14,9 @@ jobs:
 
     runs-on: ubuntu-latest
 
-    env:
-      BASE_URL: ${{ inputs.environment == 'qa' && secrets.DemoURL || secrets.STAGING_BASE_URL }}
-      USERNAME: ${{ inputs.environment == 'qa' && secrets.email || secrets.STAGING_USERNAME }}
+    #env:
+     # BASE_URL: ${{ inputs.environment == 'qa' && secrets.DemoURL || secrets.STAGING_BASE_URL }}
+     # USERNAME: ${{ inputs.environment == 'qa' && secrets.email || secrets.STAGING_USERNAME }}
 
     steps:
       - name: Checkout repository
@@ -34,7 +34,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Execute Playwright tests
-        run: npx playwright test tests/landingPage.spec.ts
+        run: npx playwright test tests/MultipleTabPage.spec.ts
 
       - name: Upload Playwright report
         if: always()
